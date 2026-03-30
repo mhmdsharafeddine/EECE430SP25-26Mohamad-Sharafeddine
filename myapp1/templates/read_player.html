@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Read Players</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            color: #1f2d3d;
+        }
+
+        .container {
+            max-width: 760px;
+            margin: 40px auto;
+            background: white;
+            padding: 32px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        h1, h2 {
+            margin-top: 0;
+        }
+
+        p {
+            margin: 14px 0;
+        }
+
+        input {
+            padding: 8px 10px;
+            border: 1px solid #cfd7e6;
+            border-radius: 6px;
+            margin-top: 4px;
+        }
+
+        input[type="submit"], button {
+            border: none;
+            background: #4f7cff;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        input[type="submit"]:hover, button:hover {
+            background: #3f6be6;
+        }
+
+        .details {
+            margin-top: 24px;
+            padding-top: 18px;
+            border-top: 1px solid #e4e7ec;
+        }
+
+        .back-btn {
+            margin-top: 16px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+<h1>Read Players</h1>
+<p style="color:red;">{{ message }}</p>
+<form method="POST">
+    {% csrf_token %}
+    <p>
+    Player id: {{ form.player_id }}
+    
+    {% if form.player_id.errors %}
+        <span style="color:red;">
+            {{ form.player_id.errors.0 }}
+        </span>
+    {% endif %}
+</p>
+    <input type="submit" value="Search">
+</form>
+{% if A %}
+    <div class="details">
+    <h2>Player Details</h2>
+
+<p><strong>ID:</strong> {{ A.player_id }}</p>
+<p><strong>Name:</strong> {{ A.name }} {{ A.family_name }}</p>
+<p><strong>Father:</strong> {{ A.father_name }}</p>
+<p><strong>Mother:</strong> {{ A.mother_name }}</p>
+
+<p><strong>Birthday:</strong> {{ A.birthday }}</p>
+<p><strong>Date Joined:</strong> {{ A.date_joined }}</p>
+
+<p><strong>Position:</strong> {{ A.position }}</p>
+<p><strong>Salary:</strong> {{ A.salary }}</p>
+
+<p><strong>Contact Person:</strong> {{ A.contact_person }}</p>
+<p><strong>Phone:</strong> {{ A.phone_number }}</p>
+<p><strong>Email:</strong> {{ A.email }}</p>
+    </div>
+{% endif %}
+
+
+<a href="{% url 'index' %}"><button class="back-btn">Back</button></a>
+</div>
+</body>
+</html>
