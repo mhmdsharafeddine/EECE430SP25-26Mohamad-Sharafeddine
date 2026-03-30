@@ -4,7 +4,7 @@
 
 ### 1. Clone the repository
 ```
-git clone https://github.com/mhmhdsharafeddine/EECE430SP25-26Mohamad-Sharafeddine.git
+git clone https://github.com/mhmdsharafeddine/EECE430SP25-26Mohamad-Sharafeddine.git
 ```
 Then go to the cloned repository:
 ``` 
